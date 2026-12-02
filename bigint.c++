@@ -7,6 +7,11 @@ class BigInt{
     public:
         BigInt(int n);
         BigInt(string n);
+
+        BigInt operator=(int n);
+        BigInt operator=(string n);
+        BigInt operator=(BigInt n);
+
     private:
         vector<int> n;
         bool negative;
@@ -31,6 +36,18 @@ void BigInt::set_string_n(string x){
     if(this->n[n.size()-1] > 9 || this->n[n.size()-1] < 0){
         this->n.pop_back();
     }
+}
+
+BigInt::BigInt(int n){
+    this->set_int_n(n);
+}
+
+BigInt::BigInt(string n){
+    this->set_string_n(n);
+}
+
+BigInt BigInt::operator=(int n){
+    
 }
 
 int main(){
