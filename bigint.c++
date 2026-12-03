@@ -12,6 +12,31 @@ class BigInt{
         BigInt operator=(string n);
         BigInt operator=(BigInt n);
 
+        bool operator==(int n);
+        bool operator==(string n);
+        bool operator==(BigInt n);
+
+        bool operator!=(int n);
+        bool operator!=(string n);
+        bool operator!=(BigInt n);
+
+        bool operator>(int n);
+        bool operator>(string n);
+        bool operator>(BigInt n);
+
+        bool operator>=(int n);
+        bool operator>=(string n);
+        bool operator>=(BigInt n);
+
+        bool operator<(int n);
+        bool operator<(string n);
+        bool operator<(BigInt n);
+
+        bool operator<=(int n);
+        bool operator<=(string n);
+        bool operator<=(BigInt n);
+        
+
     private:
         vector<int> n;
         bool negative;
@@ -47,7 +72,71 @@ BigInt::BigInt(string n){
 }
 
 BigInt BigInt::operator=(int n){
-    
+    this->n.clear();
+    this->set_int_n(n);
+}
+
+BigInt BigInt::operator=(string n){
+    this->n.clear();
+    this->set_string_n(n);
+}
+
+BigInt BigInt::operator=(BigInt n){
+    if(this != &n){
+        this->n = n.n;
+        this->negative = n.negative;
+    }
+    return *this;
+}
+
+bool BigInt::operator==(BigInt n){
+    if(this->negative != n.negative){
+        cout<<"SEGNI OPPOSTI"<<endl;
+        return false;
+    }else{
+        if(this->n.size()!=n.n.size()){
+            cout<<"LUNGHEZZA DIVERSA"<<endl;
+            return false;
+        }else{
+            for(int i = 0;i<n.n.size();i++){
+                if(this->n.at(i) != n.n.at(i)){
+                    cout<<"NUMERI DIVERSI"<<endl;
+                    return false;
+                }
+            }
+        }
+    }
+    return true;
+}
+
+bool BigInt::operator==(int n){
+    return *this == BigInt(n);
+}
+
+bool BigInt::operator==(string n){
+    return *this == BigInt(n);
+}
+
+bool BigInt::operator!=(BigInt n){
+    return !(*this == n);
+}
+
+bool BigInt::operator!=(int n){
+    return *this != BigInt(n);
+}
+
+bool BigInt::operator!=(string n){
+    return *this != BigInt(n);
+}
+
+bool BigInt::operator>(BigInt n){
+    if(!this->negative && n.negative){
+        return true;
+    }else if(this->negative && !n.negative){
+        return false;
+    }else{
+        
+    }
 }
 
 int main(){
