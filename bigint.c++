@@ -35,6 +35,8 @@ class BigInt{
         bool operator<=(int n);
         bool operator<=(string n);
         bool operator<=(BigInt n);
+
+        BigInt abs();
         
 
     private:
@@ -69,6 +71,12 @@ BigInt::BigInt(int n){
 
 BigInt::BigInt(string n){
     this->set_string_n(n);
+}
+
+BigInt BigInt::abs(){
+    BigInt n(*this);
+    n.negative = false;
+    return n;
 }
 
 BigInt BigInt::operator=(int n){
@@ -135,8 +143,81 @@ bool BigInt::operator>(BigInt n){
     }else if(this->negative && !n.negative){
         return false;
     }else{
-        
+        if(this->n.size() > n.n.size()){
+            if(!this->negative && !n.negative){
+                return true;
+            }else{
+                return false;
+            }
+        }else if(this->n.size() < n.n.size()){
+            if(!this->negative && !n.negative){
+                return false;
+            }else{
+                return true;
+            }  
+        }else{
+            for(int i = 0;i<this->n.size();i++){
+                if(this->n.at(i) > n.n.at(i)){
+                    if(!this->negative && !n.negative){
+                        return true;
+                    }else{
+                        return false;
+                    }
+                }
+                if(this->n.at(i) < n.n.at(i)){
+                    if(!this->negative && !n.negative){
+                        return false;
+                    }else{
+                        return true;
+                    }
+                }
+            }
+        }
     }
+}
+
+bool BigInt::operator>(int n){
+    return *this > BigInt(n);
+}
+
+bool BigInt::operator>(string n){
+    return *this > BigInt(n);
+}
+
+bool BigInt::operator>=(BigInt n){
+    return *this > n || *this == n;
+}
+
+bool BigInt::operator>=(int n){
+    return *this > BigInt(n) || *this == BigInt(n);
+}
+
+bool BigInt::operator>=(string n){
+    return *this > BigInt(n) || *this == BigInt(n);
+}
+
+bool BigInt::operator<(BigInt n){
+    return n > *this;
+}
+
+bool BigInt::operator<(int n){
+    return BigInt(n) > *this;
+}
+
+bool BigInt::operator<(string n){
+    return BigInt(n) > *this;
+}
+
+bool BigInt::operator<=(BigInt n){
+    return n > *this || *this == n;
+}
+
+bool BigInt::operator<=(int n){
+    return BigInt(n) > *this || *this == BigInt(n);
+}
+
+bool BigInt::operator<=(string n){
+    return BigInt(n) > *this || *this == BigInt(n);
 }
 
 int main(){
