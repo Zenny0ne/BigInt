@@ -82,7 +82,7 @@ void BigInt::set_string_n(string x){
 }
 
 BigInt::BigInt(){
-
+    this->negative = false;
 }
 
 BigInt::BigInt(int n){
@@ -260,8 +260,19 @@ BigInt BigInt::operator+(BigInt n){
 
         int rip = 0;
         for(int i = 0;i<max;i++){
-
+            int a = maxv.at(i);
+            int b = i >= min ? 0 : minv.at(i);
+            int res = a + b + rip;
+            if(res > 9){
+                rip = res / 10;
+                res = res % 10;
+            }
+            x.n.push_back(res);
         }
+        if(rip != 0){
+            x.n.push_back(rip);
+        }
+        return x;
     }
 }
 
