@@ -5,6 +5,7 @@ using namespace std;
 
 class BigInt{
     public:
+        BigInt();
         BigInt(int n);
         BigInt(string n);
 
@@ -36,8 +37,23 @@ class BigInt{
         bool operator<=(string n);
         bool operator<=(BigInt n);
 
+        BigInt operator+(int n);
+        BigInt operator+(string n);
+        BigInt operator+(BigInt n);
+
+        BigInt operator+=(int n);
+        BigInt operator+=(string n);
+        BigInt operator+=(BigInt n);
+
+        BigInt operator-(int n);
+        BigInt operator-(string n);
+        BigInt operator-(BigInt n);
+
+        BigInt operator-=(int n);
+        BigInt operator-=(string n);
+        BigInt operator-=(BigInt n);
+
         BigInt abs();
-        
 
     private:
         vector<int> n;
@@ -63,6 +79,10 @@ void BigInt::set_string_n(string x){
     if(this->n[n.size()-1] > 9 || this->n[n.size()-1] < 0){
         this->n.pop_back();
     }
+}
+
+BigInt::BigInt(){
+
 }
 
 BigInt::BigInt(int n){
@@ -189,11 +209,11 @@ bool BigInt::operator>=(BigInt n){
 }
 
 bool BigInt::operator>=(int n){
-    return *this > BigInt(n) || *this == BigInt(n);
+    return *this >= BigInt(n);
 }
 
 bool BigInt::operator>=(string n){
-    return *this > BigInt(n) || *this == BigInt(n);
+    return *this >= BigInt(n);
 }
 
 bool BigInt::operator<(BigInt n){
@@ -201,23 +221,48 @@ bool BigInt::operator<(BigInt n){
 }
 
 bool BigInt::operator<(int n){
-    return BigInt(n) > *this;
+    return *this < BigInt(n);
 }
 
 bool BigInt::operator<(string n){
-    return BigInt(n) > *this;
+    return *this < BigInt(n);
 }
 
 bool BigInt::operator<=(BigInt n){
-    return n > *this || *this == n;
+    return *this < n || *this == n;
 }
 
 bool BigInt::operator<=(int n){
-    return BigInt(n) > *this || *this == BigInt(n);
+    return *this <= BigInt(n);
 }
 
 bool BigInt::operator<=(string n){
-    return BigInt(n) > *this || *this == BigInt(n);
+    return *this <= BigInt(n);
+}
+
+BigInt BigInt::operator+(BigInt n){
+    if(!this->negative && n.negative){
+        return *this - n;
+    }else if(this->negative && !n.negative){
+        return n - *this;
+    }else if(this->negative && n.negative){
+        BigInt x = this->abs() + n.abs();
+        x.negative = true;
+        return x;
+    }else{
+        BigInt x;
+
+        int max = this->n.size() > n.n.size() ? this->n.size() : n.n.size();
+        vector<int> maxv = this->n.size() > n.n.size() ? this->n : n.n;
+
+        int min = this->n.size() < n.n.size() ? this->n.size() : n.n.size();
+        vector<int> minv = this->n.size() < n.n.size() ? this->n : n.n;
+
+        int rip = 0;
+        for(int i = 0;i<max;i++){
+
+        }
+    }
 }
 
 int main(){
