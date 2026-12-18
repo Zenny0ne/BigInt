@@ -83,11 +83,14 @@ class BigInt{
 
 void BigInt::set_int_n(int x){
     this->negative = x < 0;
-    while(x > 0){
-        int y = x % 10;
-        x /= 10;
-        this->n.push_back(y);
+    long long value = x;
+    if(value < 0){
+        value = -value;
     }
+    do{
+        this->n.push_back(value % 10);
+        value /= 10;
+    }while(value > 0);
 }
 
 void BigInt::set_string_n(const char* x) {
@@ -393,39 +396,38 @@ BigInt BigInt::operator-=(const char* n){
 }
 
 BigInt BigInt::operator*(BigInt n){
-    BigInt h;
+    BigInt result;
+    size_t lhs_size = this->n.size();
+    size_t rhs_size = n.n.size();
 
-    vector<int> a = this->n;
-    vector<int> b = n.n;
+    while(lhs_size > 0 && this->n[lhs_size - 1] == 0){
+        lhs_size--;
+    }
+    while(rhs_size > 0 && n.n[rhs_size - 1] == 0){
+        rhs_size--;
+    }
 
-    vector<BigInt> sums;
-    int rip = 0;
-    for(int i = 0; i < b.size(); i++){
-        for(int j = 0; j < a.size(); j++){
-            int x = b.at(i);
-            int y = a.at(j);
-            BigInt sum;
-            int z = (x * y) + rip;
-            int res = 0;
-            if(z > 9){
-                res = z % 10;
-                rip = z / 10;
-                h.n.push_back(res);
-            }else{
-                h.n.push_back(z);
-            }
-        }
-        sums.push_back(h);
+    if(lhs_size == 0 || rhs_size == 0){
+        result.n.push_back(0);
+        return result;
     }
-    BigInt res = sums.at(0);
-    if(sums.size()>1){
-        int x = 10;
-        for(int i = 1;i<sums.size();i++){
-            res += (sums.at(i)*x);
-            x *= 10;
+
+    result.n.assign(lhs_size + rhs_size, 0);
+    for(size_t i = 0; i < lhs_size; i++){
+        int carry = 0;
+        for(size_t j = 0; j < rhs_size; j++){
+            int product = result.n[i + j] + this->n[i] * n.n[j] + carry;
+            result.n[i + j] = product % 10;
+            carry = product / 10;
         }
+        result.n[i + rhs_size] = carry;
     }
-    return res;
+
+    while(result.n.size() > 1 && result.n.back() == 0){
+        result.n.pop_back();
+    }
+    result.negative = this->negative != n.negative;
+    return result;
 }
 
 BigInt BigInt::operator*(int n){
@@ -452,9 +454,9 @@ BigInt BigInt::operator*=(const char* n){
 }
 
 int main(){
-    BigInt a = "1";
-    BigInt b = 2;
-    BigInt c = a - b;
+    BigInt a = "77";
+    BigInt b = "77";
+    BigInt c = a * b;
     cout<<a<<endl<<b<<endl<<c<<endl;
     return 0;
 }
