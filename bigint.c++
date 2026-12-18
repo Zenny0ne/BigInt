@@ -276,6 +276,79 @@ BigInt BigInt::operator+(BigInt n){
     }
 }
 
+BigInt BigInt::operator+(int n){
+    return *this + BigInt(n);
+}
+
+BigInt BigInt::operator+(string n){
+    return *this + BigInt(n);
+}
+
+BigInt BigInt::operator+=(BigInt n){
+    *this = *this + n;
+    return *this;
+}
+
+BigInt BigInt::operator+=(int n){
+    *this += BigInt(n);
+    return *this;
+}
+
+BigInt BigInt::operator+=(string n){
+    *this += BigInt(n);
+    return *this;
+}
+
+BigInt BigInt::operator-(BigInt n){
+    if(!this->negative && n.negative){
+        return *this + n.abs();
+    }else if(this->negative && !n.negative){
+        BigInt x = this->abs() + n;
+        x.negative = true;
+        return x;
+    }else if(this->negative && n.negative){
+        return n.abs() - *this;
+    }else{
+        if(*this < n){
+            BigInt x = n - *this;
+            x.negative = true;
+            return x;
+        }else{
+            BigInt x;
+
+            int max = this->n.size() > n.n.size() ? this->n.size() : n.n.size();
+            vector<int> maxv = this->n.size() > n.n.size() ? this->n : n.n;
+
+            int min = this->n.size() < n.n.size() ? this->n.size() : n.n.size();
+            vector<int> minv = this->n.size() < n.n.size() ? this->n : n.n;
+
+            for(int i=0;i<max;i++){
+                int a = maxv.at(i);
+                int b = i >= min ? 0 : minv.at(i);
+                int res = 0;
+                if(a-b < 0){
+                    res = (a+10) - b;
+                    int c = maxv.at(i+1);
+                    int j = i+1;
+                    if(c == 0){
+                        while(maxv.at(j) == 0 && j < min){
+                            maxv.at(j) = 9;
+                            j++;
+                        }
+                    }else{
+                        maxv.at(i+1) -= 1;
+                    }
+                }else{
+                    res = a - b;
+                }
+                x.n.push_back(res);
+            }
+        }
+    }
+}
+
 int main(){
+    BigInt x = 10;
+
     return 0;
 }
