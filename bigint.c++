@@ -121,10 +121,9 @@ BigInt BigInt::abs(){
 ostream& operator<<(ostream& os, BigInt n){
     if(n.negative){
         os<<"-";
-    }else{
-        for(int i = n.n.size()-1;i>=0;i--){
-            os<<n.n.at(i);
-        }
+    }
+    for(int i = n.n.size()-1;i>=0;i--){
+        os<<n.n.at(i);
     }
     return os;
 }
@@ -465,8 +464,8 @@ BigInt BigInt::operator*=(const char* n){
 
 int main(){
     BigInt a = "1";
-    BigInt b = 2;
-    BigInt c = a + b;
-    cout<<a<<endl<<b<<endl<<c;
+    //BigInt b = 2;
+    //BigInt c = a + b;
+    cout<<a<<endl;
     return 0;
 }
