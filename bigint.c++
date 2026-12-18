@@ -90,13 +90,12 @@ void BigInt::set_int_n(int x){
     }
 }
 
-void BigInt::set_string_n(const char* x){
+void BigInt::set_string_n(const char* x) {
     this->negative = x[0] == '-';
-    for(int i = strlen(x);i>=0;i--){
-        this->n.push_back(x[i] - '0');
-    }
-    if(this->n[n.size()-1] > 9 || this->n[n.size()-1] < 0){
-        this->n.pop_back();
+    size_t start = this->negative ? 1 : 0;
+
+    for (size_t i = strlen(x); i > start; --i) {
+        this->n.push_back(x[i - 1] - '0');
     }
 }
 
@@ -285,23 +284,18 @@ BigInt BigInt::operator+(BigInt n){
         BigInt x;
 
         int max = this->n.size() > n.n.size() ? this->n.size() : n.n.size();
-        vector<int> maxv = this->n.size() > n.n.size() ? this->n : n.n;
-
-        int min = this->n.size() < n.n.size() ? this->n.size() : n.n.size();
-        vector<int> minv = this->n.size() < n.n.size() ? this->n : n.n;
-
         int rip = 0;
-        for(int i = 0;i<max;i++){
-            int a = maxv.at(i);
-            int b = i >= min ? 0 : minv.at(i);
+
+        for (int i = 0; i < max; i++) {
+            int a = i < this->n.size() ? this->n[i] : 0;
+            int b = i < n.n.size() ? n.n[i] : 0;
             int res = a + b + rip;
-            if(res > 9){
-                rip = res / 10;
-                res = res % 10;
-            }
-            x.n.push_back(res);
+
+            x.n.push_back(res % 10);
+            rip = res / 10;
         }
-        if(rip != 0){
+
+        if (rip != 0) {
             x.n.push_back(rip);
         }
         return x;
@@ -347,33 +341,28 @@ BigInt BigInt::operator-(BigInt n){
             return x;
         }else{
             BigInt x;
+            int borrow = 0;
 
-            int max = this->n.size() > n.n.size() ? this->n.size() : n.n.size();
-            vector<int> maxv = this->n.size() > n.n.size() ? this->n : n.n;
+            for(size_t i = 0; i < this->n.size(); i++){
+                int a = this->n[i];
+                int b = i < n.n.size() ? n.n[i] : 0;
+                int digit = a - b - borrow;
 
-            int min = this->n.size() < n.n.size() ? this->n.size() : n.n.size();
-            vector<int> minv = this->n.size() < n.n.size() ? this->n : n.n;
-
-            for(int i=0;i<max;i++){
-                int a = maxv.at(i);
-                int b = i >= min ? 0 : minv.at(i);
-                int res = 0;
-                if(a-b < 0){
-                    res = (a+10) - b;
-                    int c = maxv.at(i+1);
-                    int j = i+1;
-                    if(c == 0){
-                        while(maxv.at(j) == 0 && j < min){
-                            maxv.at(j) = 9;
-                            j++;
-                        }
-                    }else{
-                        maxv.at(i+1) -= 1;
-                    }
+                if(digit < 0){
+                    digit += 10;
+                    borrow = 1;
                 }else{
-                    res = a - b;
+                    borrow = 0;
                 }
-                x.n.push_back(res);
+
+                x.n.push_back(digit);
+            }
+
+            while(x.n.size() > 1 && x.n.back() == 0){
+                x.n.pop_back();
+            }
+            if(x.n.empty()){
+                x.n.push_back(0);
             }
             return x;
         }
@@ -464,8 +453,8 @@ BigInt BigInt::operator*=(const char* n){
 
 int main(){
     BigInt a = "1";
-    //BigInt b = 2;
-    //BigInt c = a + b;
-    cout<<a<<endl;
+    BigInt b = 2;
+    BigInt c = a - b;
+    cout<<a<<endl<<b<<endl<<c<<endl;
     return 0;
 }
