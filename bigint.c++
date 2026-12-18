@@ -53,6 +53,22 @@ class BigInt{
         BigInt operator-=(string n);
         BigInt operator-=(BigInt n);
 
+        BigInt operator*(int n);
+        BigInt operator*(string n);
+        BigInt operator*(BigInt n);
+        
+        BigInt operator*=(int n);
+        BigInt operator*=(string n);
+        BigInt operator*=(BigInt n);
+        
+        BigInt operator/(int n);
+        BigInt operator/(string n);
+        BigInt operator/(BigInt n);
+        
+        BigInt operator/=(int n);
+        BigInt operator/=(string n);
+        BigInt operator/=(BigInt n);   
+
         BigInt abs();
 
     private:
@@ -345,6 +361,89 @@ BigInt BigInt::operator-(BigInt n){
             }
         }
     }
+}
+
+BigInt BigInt::operator-(int n){
+    return *this - BigInt(n);
+}
+
+BigInt BigInt::operator-(string n){
+    return *this - BigInt(n);
+}
+
+BigInt BigInt::operator-=(BigInt n){
+    *this = *this - n;
+    return *this;
+}
+
+BigInt BigInt::operator-=(int n){
+    *this = *this - BigInt(n);
+    return *this;
+}
+
+BigInt BigInt::operator-=(string n){
+    *this = *this - BigInt(n);
+    return *this;
+}
+
+BigInt BigInt::operator*(BigInt n){
+    BigInt h;
+
+    vector<int> a = this->n;
+    vector<int> b = n.n;
+
+    vector<BigInt> sums;
+    int rip = 0;
+    for(int i = 0; i < b.size(); i++){
+        for(int j = 0; j < a.size(); j++){
+            int x = b.at(i);
+            int y = a.at(j);
+            BigInt sum;
+            int z = (x * y) + rip;
+            int res = 0;
+            if(z > 9){
+                res = z % 10;
+                rip = z / 10;
+                h.n.push_back(res);
+            }else{
+                h.n.push_back(z);
+            }
+        }
+        sums.push_back(h);
+    }
+    BigInt res = sums.at(0);
+    if(sums.size()>1){
+        int x = 10;
+        for(int i = 1;i<sums.size();i++){
+            res += (sums.at(i)*x);
+            x *= 10;
+        }
+    }else{
+        return res;
+    }
+}
+
+BigInt BigInt::operator*(int n){
+    return *this * BigInt(n);
+}
+
+BigInt BigInt::operator*(string n){
+    return *this * BigInt(n);
+}
+
+BigInt BigInt::operator*=(BigInt n){
+    *this = *this * n;
+    return *this;
+}
+
+BigInt BigInt::operator*=(int n){
+    *this = *this * BigInt(n);
+    return *this;
+}
+
+BigInt BigInt::operator*=(string n){
+    *this = *this * BigInt(n);
+    return *this;
 }
 
 int main(){
