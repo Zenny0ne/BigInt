@@ -1,5 +1,6 @@
 #include<iostream>
 #include<vector>
+#include <cstring>
 
 using namespace std;
 
@@ -7,66 +8,66 @@ class BigInt{
     public:
         BigInt();
         BigInt(int n);
-        BigInt(string n);
+        BigInt(const char* n);
 
         BigInt operator=(int n);
-        BigInt operator=(string n);
+        BigInt operator=(const char* n);
         BigInt operator=(BigInt n);
 
         bool operator==(int n);
-        bool operator==(string n);
+        bool operator==(const char* n);
         bool operator==(BigInt n);
 
         bool operator!=(int n);
-        bool operator!=(string n);
+        bool operator!=(const char* n);
         bool operator!=(BigInt n);
 
         bool operator>(int n);
-        bool operator>(string n);
+        bool operator>(const char* n);
         bool operator>(BigInt n);
 
         bool operator>=(int n);
-        bool operator>=(string n);
+        bool operator>=(const char* n);
         bool operator>=(BigInt n);
 
         bool operator<(int n);
-        bool operator<(string n);
+        bool operator<(const char* n);
         bool operator<(BigInt n);
 
         bool operator<=(int n);
-        bool operator<=(string n);
+        bool operator<=(const char* n);
         bool operator<=(BigInt n);
 
         BigInt operator+(int n);
-        BigInt operator+(string n);
+        BigInt operator+(const char* n);
         BigInt operator+(BigInt n);
 
         BigInt operator+=(int n);
-        BigInt operator+=(string n);
+        BigInt operator+=(const char* n);
         BigInt operator+=(BigInt n);
 
         BigInt operator-(int n);
-        BigInt operator-(string n);
+        BigInt operator-(const char* n);
         BigInt operator-(BigInt n);
 
         BigInt operator-=(int n);
-        BigInt operator-=(string n);
+        BigInt operator-=(const char* n);
         BigInt operator-=(BigInt n);
 
         BigInt operator*(int n);
-        BigInt operator*(string n);
+        BigInt operator*(const char* n);
         BigInt operator*(BigInt n);
         
         BigInt operator*=(int n);
-        BigInt operator*=(string n);
+        BigInt operator*=(const char* n);
         BigInt operator*=(BigInt n);
         
         BigInt operator/(int n);
-        BigInt operator/(string n);
+        BigInt operator/(const char* n);
         BigInt operator/(BigInt n);
         
         BigInt operator/=(int n);
-        BigInt operator/=(string n);
+        BigInt operator/=(const char* n);
         BigInt operator/=(BigInt n);   
 
         BigInt abs();
@@ -77,7 +78,7 @@ class BigInt{
         vector<int> n;
         bool negative;
         void set_int_n(int x);
-        void set_string_n(string x);
+        void set_string_n(const char* x);
 };
 
 void BigInt::set_int_n(int x){
@@ -89,9 +90,9 @@ void BigInt::set_int_n(int x){
     }
 }
 
-void BigInt::set_string_n(string x){
+void BigInt::set_string_n(const char* x){
     this->negative = x[0] == '-';
-    for(int i = x.size()-1;i>=0;i--){
+    for(int i = strlen(x);i>=0;i--){
         this->n.push_back(x[i] - '0');
     }
     if(this->n[n.size()-1] > 9 || this->n[n.size()-1] < 0){
@@ -107,7 +108,7 @@ BigInt::BigInt(int n){
     this->set_int_n(n);
 }
 
-BigInt::BigInt(string n){
+BigInt::BigInt(const char* n){
     this->set_string_n(n);
 }
 
@@ -131,11 +132,13 @@ ostream& operator<<(ostream& os, BigInt n){
 BigInt BigInt::operator=(int n){
     this->n.clear();
     this->set_int_n(n);
+    return *this;
 }
 
-BigInt BigInt::operator=(string n){
+BigInt BigInt::operator=(const char* n){
     this->n.clear();
     this->set_string_n(n);
+    return *this;
 }
 
 BigInt BigInt::operator=(BigInt n){
@@ -170,7 +173,7 @@ bool BigInt::operator==(int n){
     return *this == BigInt(n);
 }
 
-bool BigInt::operator==(string n){
+bool BigInt::operator==(const char* n){
     return *this == BigInt(n);
 }
 
@@ -182,7 +185,7 @@ bool BigInt::operator!=(int n){
     return *this != BigInt(n);
 }
 
-bool BigInt::operator!=(string n){
+bool BigInt::operator!=(const char* n){
     return *this != BigInt(n);
 }
 
@@ -221,6 +224,7 @@ bool BigInt::operator>(BigInt n){
                     }
                 }
             }
+            return true;
         }
     }
 }
@@ -229,7 +233,7 @@ bool BigInt::operator>(int n){
     return *this > BigInt(n);
 }
 
-bool BigInt::operator>(string n){
+bool BigInt::operator>(const char* n){
     return *this > BigInt(n);
 }
 
@@ -241,7 +245,7 @@ bool BigInt::operator>=(int n){
     return *this >= BigInt(n);
 }
 
-bool BigInt::operator>=(string n){
+bool BigInt::operator>=(const char* n){
     return *this >= BigInt(n);
 }
 
@@ -253,7 +257,7 @@ bool BigInt::operator<(int n){
     return *this < BigInt(n);
 }
 
-bool BigInt::operator<(string n){
+bool BigInt::operator<(const char* n){
     return *this < BigInt(n);
 }
 
@@ -265,7 +269,7 @@ bool BigInt::operator<=(int n){
     return *this <= BigInt(n);
 }
 
-bool BigInt::operator<=(string n){
+bool BigInt::operator<=(const char* n){
     return *this <= BigInt(n);
 }
 
@@ -309,7 +313,7 @@ BigInt BigInt::operator+(int n){
     return *this + BigInt(n);
 }
 
-BigInt BigInt::operator+(string n){
+BigInt BigInt::operator+(const char* n){
     return *this + BigInt(n);
 }
 
@@ -323,7 +327,7 @@ BigInt BigInt::operator+=(int n){
     return *this;
 }
 
-BigInt BigInt::operator+=(string n){
+BigInt BigInt::operator+=(const char* n){
     *this += BigInt(n);
     return *this;
 }
@@ -372,6 +376,7 @@ BigInt BigInt::operator-(BigInt n){
                 }
                 x.n.push_back(res);
             }
+            return x;
         }
     }
 }
@@ -380,7 +385,7 @@ BigInt BigInt::operator-(int n){
     return *this - BigInt(n);
 }
 
-BigInt BigInt::operator-(string n){
+BigInt BigInt::operator-(const char* n){
     return *this - BigInt(n);
 }
 
@@ -394,7 +399,7 @@ BigInt BigInt::operator-=(int n){
     return *this;
 }
 
-BigInt BigInt::operator-=(string n){
+BigInt BigInt::operator-=(const char* n){
     *this = *this - BigInt(n);
     return *this;
 }
@@ -431,16 +436,15 @@ BigInt BigInt::operator*(BigInt n){
             res += (sums.at(i)*x);
             x *= 10;
         }
-    }else{
-        return res;
     }
+    return res;
 }
 
 BigInt BigInt::operator*(int n){
     return *this * BigInt(n);
 }
 
-BigInt BigInt::operator*(string n){
+BigInt BigInt::operator*(const char* n){
     return *this * BigInt(n);
 }
 
@@ -454,13 +458,15 @@ BigInt BigInt::operator*=(int n){
     return *this;
 }
 
-BigInt BigInt::operator*=(string n){
+BigInt BigInt::operator*=(const char* n){
     *this = *this * BigInt(n);
     return *this;
 }
 
 int main(){
-    BigInt x = 10;
-
+    BigInt a = "1";
+    BigInt b = 2;
+    BigInt c = a + b;
+    cout<<a<<endl<<b<<endl<<c;
     return 0;
 }
