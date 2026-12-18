@@ -71,6 +71,8 @@ class BigInt{
 
         BigInt abs();
 
+        friend ostream& operator<<(ostream& os, BigInt n);
+
     private:
         vector<int> n;
         bool negative;
@@ -113,6 +115,17 @@ BigInt BigInt::abs(){
     BigInt n(*this);
     n.negative = false;
     return n;
+}
+
+ostream& operator<<(ostream& os, BigInt n){
+    if(n.negative){
+        os<<"-";
+    }else{
+        for(int i = n.n.size()-1;i>=0;i--){
+            os<<n.n.at(i);
+        }
+    }
+    return os;
 }
 
 BigInt BigInt::operator=(int n){
